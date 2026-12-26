@@ -18,5 +18,5 @@ This document records notable changes to `konva-editable-text`. It follows [Keep
 - React integration through `useEditableText` and `EditableTextCanvas`, with ESM, CommonJS, and TypeScript declarations for both entry points, with separate type conditions for `import` and `require`.
 - Bilingual SVG diagrams, comparison and performance guides, Biome linting, package and release checks, and CI, Pages, and tag release workflows.
 
-[Unreleased]: https://github.com/blueheart0/konva-editable-text/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/blueheart0/konva-editable-text/releases/tag/v0.1.0
+[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/BlueHeartsWorkShop/konva-editable-text/releases/tag/v0.1.0

@@ -12,13 +12,13 @@
     "ime",
     "pointer-events"
   ],
-  "homepage": "https://github.com/blueheart0/konva-editable-text#readme",
+  "homepage": "https://github.com/BlueHeartsWorkShop/konva-editable-text#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/blueheart0/konva-editable-text.git"
+    "url": "git+https://github.com/BlueHeartsWorkShop/konva-editable-text.git"
   },
   "bugs": {
-    "url": "https://github.com/blueheart0/konva-editable-text/issues"
+    "url": "https://github.com/BlueHeartsWorkShop/konva-editable-text/issues"
   },
   "type": "module",
   "sideEffects": false,

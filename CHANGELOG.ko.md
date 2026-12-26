@@ -18,5 +18,5 @@
 - `useEditableText`와 `EditableTextCanvas`를 통한 React 연동 및 두 진입점의 ESM, CommonJS, TypeScript 선언 파일(`import`와 `require`의 타입 조건 분리).
 - 두 언어 SVG 다이어그램, 비교·성능 문서, Biome 검사, 패키지·릴리스 검증, CI·Pages·태그 릴리스 워크플로.
 
-[Unreleased]: https://github.com/blueheart0/konva-editable-text/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/blueheart0/konva-editable-text/releases/tag/v0.1.0
+[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/BlueHeartsWorkShop/konva-editable-text/releases/tag/v0.1.0

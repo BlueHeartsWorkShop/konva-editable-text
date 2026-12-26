@@ -1,6 +1,6 @@
 # konva-editable-text
 
-[![CI](https://img.shields.io/github/actions/workflow/status/blueheart0/konva-editable-text/ci.yml?branch=main&label=CI)](https://github.com/blueheart0/konva-editable-text/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/BlueHeartsWorkShop/konva-editable-text/ci.yml?branch=main&label=CI)](https://github.com/BlueHeartsWorkShop/konva-editable-text/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178C6)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20dependencies-0-0d9488)
