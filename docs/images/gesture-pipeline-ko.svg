@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Pointer Events 제스처 상태 흐름" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#1e293b">
+  <rect width="960" height="520" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <text x="480" y="32" text-anchor="middle" font-size="20" font-weight="700">네이티브 Pointer Events 처리 흐름</text>
+
+  <g stroke-width="1.5">
+    <rect x="30" y="200" width="150" height="70" rx="35" fill="#f8fafc" stroke="#64748b"/>
+    <rect x="270" y="190" width="200" height="90" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+    <rect x="270" y="370" width="200" height="90" rx="10" fill="#f0fdfa" stroke="#0d9488"/>
+    <rect x="660" y="80" width="270" height="70" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+    <rect x="660" y="190" width="270" height="70" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+    <rect x="660" y="330" width="270" height="70" rx="10" fill="#ecfdf5" stroke="#059669"/>
+    <rect x="660" y="430" width="270" height="70" rx="10" fill="#fef2f2" stroke="#dc2626"/>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="105" y="240" font-weight="700">대기</text>
+    <text x="370" y="218" font-weight="700">포인터 1개</text>
+    <text x="370" y="242">탭 후보</text>
+    <text x="370" y="262" fill="#475569">setPointerCapture</text>
+    <text x="370" y="398" font-weight="700">포인터 2개: 변형</text>
+    <text x="370" y="422">배율 = d / d₀</text>
+    <text x="370" y="442">회전 = 최단 각도 차이 누적</text>
+    <text x="795" y="108" font-weight="700">탭 → 선택 / 선택 해제</text>
+    <text x="795" y="132">500ms 이내, 이동 10px 이내</text>
+    <text x="795" y="218" font-weight="700">더블 탭 → 편집</text>
+    <text x="795" y="242">두 번째 릴리스 300ms·10px 이내</text>
+    <text x="795" y="358" font-weight="700">확정</text>
+    <text x="795" y="382">경계 보정 후 이력에 기록</text>
+    <text x="795" y="458" font-weight="700">취소</text>
+    <text x="795" y="482">제스처 시작 스냅샷 복원</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M180 235H268"/>
+    <path d="M370 280V368"/>
+    <path d="M470 210C560 210 570 115 658 115"/>
+    <path d="M470 232H658"/>
+    <path d="M470 400C560 400 570 365 658 365"/>
+    <path d="M470 435C560 435 570 465 658 465"/>
+  </g>
+  <text x="224" y="226" text-anchor="middle" font-size="12">pointerdown</text>
+  <text x="382" y="322" font-size="12">같은 타입의 두 번째 pointerdown</text>
+  <text x="382" y="340" font-size="12" fill="#475569">탭 후보 해제</text>
+  <text x="525" y="140" font-size="12">pointerup</text>
+  <text x="525" y="224" font-size="12">두 번째 탭</text>
+  <text x="540" y="368" font-size="12">pointerup</text>
+  <text x="440" y="490" font-size="12" fill="#b91c1c">pointercancel / lostpointercapture</text>
+
+  <text x="30" y="80" fill="#475569">연결된 동안 touch-action: none,</text>
+  <text x="30" y="100" fill="#475569">user-select: none. destroy()에서 복원.</text>
+  <text x="30" y="480" fill="#475569">컨트롤러는 텍스트가 선택됐거나 두 손가락</text>
+  <text x="30" y="500" fill="#475569">중점이 텍스트일 때만 변형합니다.</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="Clamping the rotated bounding box into the stage" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#1e293b">
+  <rect width="960" height="460" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#047857"/></marker>
+  </defs>
+  <text x="480" y="32" text-anchor="middle" font-size="20" font-weight="700">Rotated AABB clamping with a smooth return</text>
+  <rect x="40" y="70" width="560" height="340" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="52" y="92" font-weight="700">Stage viewport</text>
+
+  <polygon points="500,150 673.2,250 643.2,302 470,202" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="470" y="150" width="203.2" height="152" fill="none" stroke="#dc2626" stroke-dasharray="6 4"/>
+  <polygon points="426.8,150 600,250 570,302 396.8,202" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <rect x="396.8" y="150" width="203.2" height="152" fill="none" stroke="#059669" stroke-dasharray="6 4"/>
+  <line x1="498" y1="135" x2="430" y2="135" stroke="#047857" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="464" y="125" text-anchor="middle" fill="#047857" font-weight="700">dx = −73.2</text>
+  <circle cx="500" cy="150" r="4" fill="#dc2626"/>
+  <circle cx="426.8" cy="150" r="4" fill="#047857"/>
+  <text x="673" y="325" text-anchor="end" fill="#b91c1c">released: overflows</text>
+  <text x="396" y="325" fill="#047857">settled: inside</text>
+
+  <g transform="translate(700 90)">
+    <g fill="#eff6ff" stroke="#2563eb">
+      <rect y="0" width="236" height="58" rx="8"/>
+      <rect y="74" width="236" height="58" rx="8"/>
+      <rect y="148" width="236" height="58" rx="8"/>
+      <rect y="222" width="236" height="58" rx="8"/>
+    </g>
+    <text x="14" y="24" font-weight="700">1. Visible region</text>
+    <text x="14" y="44">viewport in parent coordinates</text>
+    <text x="14" y="98" font-weight="700">2. Rotated corners → AABB</text>
+    <text x="14" y="118">around the top-left origin</text>
+    <text x="14" y="172" font-weight="700">3. Clamp each axis</text>
+    <text x="14" y="192">padding · minVisibleRatio</text>
+    <text x="14" y="246" font-weight="700">4. Konva.Tween EaseOut</text>
+    <text x="14" y="266">0.2 s, then push history</text>
+  </g>
+  <text x="320" y="440" text-anchor="middle" fill="#475569">Only the origin moves; size and rotation stay the same.</text>
+</svg>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Konva Editable Text</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f5f7fb; color: #182641; font: 1rem/1.45 system-ui, sans-serif; }
+      main { width: min(100% - 2rem, 58rem); margin: 2rem auto; }
+      h1 { margin: 0; letter-spacing: -.035em; }
+      p { margin: .4rem 0 1rem; color: #465675; }
+      nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+      button { padding: .45rem .75rem; border: 1px solid #aab7d1; border-radius: .4rem; background: white; color: inherit; font: inherit; cursor: pointer; }
+      button:disabled { opacity: .45; cursor: default; }
+      button:hover:not(:disabled) { border-color: #3055af; color: #3055af; }
+      #stage { height: clamp(19rem, 55vh, 32rem); background: radial-gradient(#cdd5e6 1px, #fff 1px) 0 0 / 16px 16px; outline: 1px solid #cdd5e6; overflow: hidden; }
+      output { display: block; padding: .75rem 0; overflow-wrap: anywhere; color: #334463; font: .85rem/1.5 ui-monospace, monospace; }
+      label { display: block; margin-bottom: .3rem; font-weight: 600; }
+      #snapshot { width: 100%; min-height: 5rem; padding: .6rem; border: 1px solid #aab7d1; border-radius: .4rem; font: .85rem/1.4 ui-monospace, monospace; }
+      #status { min-height: 1.5em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Konva Editable Text</h1>
+      <p>Double-click or double-tap to edit. Drag to move or use the corner handles to resize.</p>
+      <nav aria-label="Text tools">
+        <button id="rotate" type="button">Rotate +45°</button>
+        <button id="zoom" type="button" aria-pressed="false">Zoom 1.5x / Reset</button>
+        <button id="undo" type="button" disabled>Undo</button>
+        <button id="redo" type="button" disabled>Redo</button>
+        <button id="export" type="button">Export JSON</button>
+        <button id="import" type="button">Import JSON</button>
+      </nav>
+      <section aria-label="Editable text canvas">
+        <div id="stage"></div>
+      </section>
+      <output id="telemetry" aria-label="Text telemetry"></output>
+      <label for="snapshot">Snapshot JSON</label>
+      <textarea id="snapshot" spellcheck="false"></textarea>
+      <div id="status" role="status"></div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+export * from './core/editable-text-controller';
+export * from './editor/ime-guard';
+export * from './editor/overlay-editor';
+export * from './editor/text-metrics';
+export type { OverlayTransform } from './editor/viewport-sync';
+export { attachVisualViewportSync, computeOverlayTransform } from './editor/viewport-sync';
+export * from './geometry/bounds';
+export * from './geometry/math';
+export * from './geometry/transform';
+export * from './gestures/gesture-math';
+export * from './gestures/pointer-engine';
+export * from './state/history';
+export * from './state/serializer';
+export type * from './types';
