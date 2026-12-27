@@ -8,7 +8,7 @@
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20dependencies-0-0d9488)
 ![Konva >=9](https://img.shields.io/badge/Konva-%3E%3D9-0D83CD)
 
-**[라이브 데모](https://blueheartsworkshop.github.io/konva-editable-text/)** · [API 레퍼런스](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/api.ko.md) · [동작 원리](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/behavior.ko.md) · [사용자 정의](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/customizing.ko.md) · [문제 해결](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/troubleshooting.ko.md) · [English](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/README.md)
+**[라이브 데모](https://blueheartsworkshop.github.io/konva-editable-text/)** · [API 레퍼런스](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/api.ko.md) · [동작 원리](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/behavior.ko.md) · [사용자 정의](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/customizing.ko.md) · [예제 모음](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/examples.ko.md) · [문제 해결](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/troubleshooting.ko.md) · [English](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/README.md)
 
 캔버스 편집기, 주석 도구, 디자인 도구에서 Konva 텍스트를 편집하는 라이브러리입니다. TypeScript 코어는 기존 Stage와 Layer에서 동작하며, React 진입점은 컴포넌트와 훅을 제공합니다.
 
@@ -201,6 +201,7 @@ IME 조합 중에는 단축키 처리를 유예합니다. [동작 원리](https:
 | [API 레퍼런스](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/api.ko.md)                 | 공개 API, 시그니처, 기본값                                  |
 | [동작 원리](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/behavior.ko.md)               | 기하 계산, 제스처, IME, 오버레이 배치                       |
 | [사용자 정의](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/customizing.ko.md)          | 스타일링, React 연동, 저장, 이력                            |
+| [예제 모음](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/examples.ko.md)               | Vanilla Konva, React, 저장, 사용자 정의                     |
 | [문제 해결 및 FAQ](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/troubleshooting.ko.md) | 키 입력, 오버레이 위치, 모바일 제스처                       |
 | [비교](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/comparison.ko.md)                  | 직접 구현한 textarea, Hammer.js, Fabric.js, tldraw와의 차이 |
 | [성능](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/performance.ko.md)                 | 측정, 배율 정규화, 포인터와 오버레이 비용, 이력 상한        |

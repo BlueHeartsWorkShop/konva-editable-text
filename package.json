@@ -1,6 +1,6 @@
 {
   "name": "konva-editable-text",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Editable Konva text with an IME-aware inline editor, touch gestures, and undo/redo.",
   "keywords": [
     "konva",

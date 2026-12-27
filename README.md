@@ -8,7 +8,7 @@
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20dependencies-0-0d9488)
 ![Konva >=9](https://img.shields.io/badge/Konva-%3E%3D9-0D83CD)
 
-**[Live Demo](https://blueheartsworkshop.github.io/konva-editable-text/)** · [API Reference](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/api.md) · [Behavior](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/behavior.md) · [Customizing](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/customizing.md) · [Troubleshooting](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/troubleshooting.md) · [한국어](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/README.ko.md)
+**[Live Demo](https://blueheartsworkshop.github.io/konva-editable-text/)** · [API Reference](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/api.md) · [Behavior](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/behavior.md) · [Customizing](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/customizing.md) · [Examples](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/examples.md) · [Troubleshooting](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/troubleshooting.md) · [한국어](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/README.ko.md)
 
 Editable text for Konva applications such as canvas editors, annotation tools, and design surfaces. The TypeScript core works with an existing Stage and Layer, and the React entry adds a component and a hook.
 
@@ -201,6 +201,7 @@ The editor defers shortcuts during IME composition. [Behavior](https://github.co
 | [API reference](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/api.md)                     | Public exports, signatures, and defaults                                       |
 | [Behavior](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/behavior.md)                     | Geometry, gestures, IME, and overlay positioning                               |
 | [Customizing](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/customizing.md)               | Styling, React integration, persistence, and history                           |
+| [Examples](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/examples.md)                     | Vanilla Konva, React, persistence, and customization                           |
 | [Troubleshooting & FAQ](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/troubleshooting.md) | Keyboard input, overlay positioning, and touch gestures                        |
 | [Comparison](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/comparison.md)                 | Trade-offs against manual textareas, Hammer.js, Fabric.js, and tldraw          |
 | [Performance](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/performance.md)               | Measurement, scale normalization, pointer and overlay cost, and history bounds |

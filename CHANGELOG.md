@@ -6,6 +6,14 @@ This document records notable changes to `konva-editable-text`. It follows [Keep
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
+### Added
+
+- End-to-end bilingual cookbook (`docs/examples.md`, `docs/examples.ko.md`) with 6 typechecked and Chromium-verified recipes (Vanilla full editor, React `useEditableText` editor, multi-text scene manager, wheel-zoom & drag-pan coordination, standalone low-level building blocks, and Vitest + jsdom testing pattern).
+- Controller lifecycle state machine (`stateDiagram-v2`), state transition matrix, exact callback/subscription firing order table, 4-layer coordinate space transform chain, and teardown checklist in `docs/behavior.md` and `docs/behavior.ko.md`.
+- Parameter units, valid ranges, clamping rules, and 7 typechecked minimal TypeScript usage snippets covering all 43 core and 46 React exports in `docs/api.md` and `docs/api.ko.md`, plus `Examples` navigation links in both READMEs.
+
 ## [0.1.1] - 2026-12-27
 
 ### Added
@@ -31,6 +39,7 @@ This document records notable changes to `konva-editable-text`. It follows [Keep
 - React integration through `useEditableText` and `EditableTextCanvas`, with ESM, CommonJS, and TypeScript declarations for both entry points, with separate type conditions for `import` and `require`.
 - Bilingual SVG diagrams, comparison and performance guides, Biome linting, package and release checks, and CI, Pages, and tag release workflows.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/BlueHeartsWorkShop/konva-editable-text/releases/tag/v0.1.0

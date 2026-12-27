@@ -6,6 +6,14 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
+### 추가
+
+- 타입 검사와 Chromium 실행 검증을 마친 영·한 실전 예제 모음(`docs/examples.md`, `docs/examples.ko.md`) — Vanilla 풀 에디터, React `useEditableText` 에디터, 멀티 텍스트 씬 매니저, 휠 확대·드래그 이동 연동, 저수준 빌딩 블록 단독 활용, Vitest + jsdom 테스트 패턴 6종.
+- `docs/behavior.md` 및 `docs/behavior.ko.md`에 컨트롤러 생명주기 상태 머신(`stateDiagram-v2`), 상태 전이 매트릭스, 연산별 정확한 콜백·구독 호출 순서표, 4단계 좌표계 변환 체인, 리소스 정리 체크리스트 추가.
+- `docs/api.md` 및 `docs/api.ko.md`에 전체 옵션의 단위·유효 범위·보정 규칙과 7개 타입 검증 TypeScript 예제(코어 43개·React 46개 전체 공개 심볼 커버) 추가, 두 README에 `Examples` 링크 연결.
+
 ## [0.1.1] - 2026-12-27
 
 ### 추가
@@ -31,6 +39,7 @@
 - `useEditableText`와 `EditableTextCanvas`를 통한 React 연동 및 두 진입점의 ESM, CommonJS, TypeScript 선언 파일(`import`와 `require`의 타입 조건 분리).
 - 두 언어 SVG 다이어그램, 비교·성능 문서, Biome 검사, 패키지·릴리스 검증, CI·Pages·태그 릴리스 워크플로.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/BlueHeartsWorkShop/konva-editable-text/releases/tag/v0.1.0
