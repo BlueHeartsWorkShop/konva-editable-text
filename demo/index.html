@@ -3,7 +3,65 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Konva Editable Text</title>
+    <title>konva-editable-text — Editable Konva Text Demo (Inline Editor, CJK IME &amp; Touch)</title>
+    <meta
+      name="description"
+      content="Interactive demo for konva-editable-text: center-locked inline textarea editing, corner font-size resizing, Korean/CJK IME guard, multi-touch pinch/rotate gestures, bounds clamping, and undo/redo for Konva 9+ and React."
+    >
+    <meta
+      name="keywords"
+      content="konva, konvajs, react-konva, editable text, inline text editor, canvas text, CJK IME, Korean IME, pointer events, multi-touch, pinch rotate, undo redo, TypeScript"
+    >
+    <link rel="canonical" href="https://blueheartsworkshop.github.io/konva-editable-text/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="konva-editable-text">
+    <meta property="og:title" content="konva-editable-text — Editable Konva Text Demo">
+    <meta
+      property="og:description"
+      content="Center-locked inline textarea editing, corner resizing, Korean/CJK IME guard, multi-touch pinch/rotate, and undo/redo for Konva 9+ and React."
+    >
+    <meta property="og:url" content="https://blueheartsworkshop.github.io/konva-editable-text/">
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/BlueHeartsWorkShop/konva-editable-text/main/docs/images/demo-overview.png"
+    >
+    <meta
+      property="og:image:alt"
+      content="Interactive Konva Editable Text demo showing a rotated bilingual text box with corner handles and live JSON snapshot"
+    >
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="konva-editable-text — Editable Konva Text Demo">
+    <meta
+      name="twitter:description"
+      content="Center-locked inline textarea editing, corner resizing, Korean/CJK IME guard, multi-touch pinch/rotate, and undo/redo for Konva 9+ and React."
+    >
+    <meta
+      name="twitter:image"
+      content="https://raw.githubusercontent.com/BlueHeartsWorkShop/konva-editable-text/main/docs/images/demo-overview.png"
+    >
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "konva-editable-text",
+        "description": "Editable Konva text with center-locked inline textarea editing, Korean/CJK IME guard, multi-touch pinch/rotate gestures, bounds clamping, undo/redo, and React support.",
+        "url": "https://blueheartsworkshop.github.io/konva-editable-text/",
+        "codeRepository": "https://github.com/BlueHeartsWorkShop/konva-editable-text",
+        "programmingLanguage": "TypeScript",
+        "runtimePlatform": "Web Browser",
+        "license": "https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/LICENSE",
+        "keywords": [
+          "konva",
+          "konvajs",
+          "editable-text",
+          "inline-editor",
+          "react",
+          "typescript",
+          "ime",
+          "pointer-events"
+        ]
+      }
+    </script>
     <style>
       * { box-sizing: border-box; }
       body { margin: 0; background: #f5f7fb; color: #182641; font: 1rem/1.45 system-ui, sans-serif; }
@@ -19,6 +77,9 @@
       label { display: block; margin-bottom: .3rem; font-weight: 600; }
       #snapshot { width: 100%; min-height: 5rem; padding: .6rem; border: 1px solid #aab7d1; border-radius: .4rem; font: .85rem/1.4 ui-monospace, monospace; }
       #status { min-height: 1.5em; }
+      footer { margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid #d7dfee; font-size: .9rem; color: #465675; display: flex; flex-wrap: wrap; gap: .75rem; }
+      footer a { color: #25489c; text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
     </style>
   </head>
   <body>
@@ -40,6 +101,13 @@
       <label for="snapshot">Snapshot JSON</label>
       <textarea id="snapshot" spellcheck="false"></textarea>
       <div id="status" role="status"></div>
+      <footer>
+        <a href="https://www.npmjs.com/package/konva-editable-text">npm</a>
+        <a href="https://github.com/BlueHeartsWorkShop/konva-editable-text">GitHub</a>
+        <a href="https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/api.md">API Reference</a>
+        <a href="https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/examples.md">Examples</a>
+        <a href="https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/docs/troubleshooting.md">Troubleshooting</a>
+      </footer>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>
