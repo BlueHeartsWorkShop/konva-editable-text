@@ -1,6 +1,6 @@
 {
   "name": "konva-editable-text",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Editable Konva text with an IME-aware inline editor, touch gestures, and undo/redo.",
   "keywords": [
     "konva",
@@ -98,6 +98,7 @@
     "format": "biome check --write .",
     "check:packages": "node scripts/check-packages.mjs",
     "check:release": "node scripts/check-release.mjs",
+    "docs:media": "node scripts/capture-doc-media.mjs",
     "dev": "vite demo",
     "build:demo": "vite build demo --base ./ --outDir ../dist-demo"
   }

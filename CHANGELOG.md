@@ -6,6 +6,19 @@ This document records notable changes to `konva-editable-text`. It follows [Keep
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-27
+
+### Added
+
+- Real demo screenshots (`docs/images/demo-overview.png`, `docs/images/demo-inline-edit.png`) and the `pnpm docs:media` Playwright capture script.
+- Bilingual Troubleshooting & FAQ guides (`docs/troubleshooting.md`, `docs/troubleshooting.ko.md`), `CONTRIBUTING.md`, and `SECURITY.md`.
+- Keyboard shortcuts and pointer interactions tables, comparison and browser support matrices in both READMEs, and practical multi-node, Stage zoom/pan, and web font recipes in the customizing guides.
+- Repository URL validation in `scripts/check-release.mjs` for GitHub `blob/main` and `raw.githubusercontent.com/.../main` links.
+
+### Fixed
+
+- Replaced relative image and document links in `README.md` and `README.ko.md` with absolute GitHub raw/blob URLs so images and links render without 404s on npmjs.com, and added the live demo link and npm downloads badge.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added
@@ -18,5 +31,6 @@ This document records notable changes to `konva-editable-text`. It follows [Keep
 - React integration through `useEditableText` and `EditableTextCanvas`, with ESM, CommonJS, and TypeScript declarations for both entry points, with separate type conditions for `import` and `require`.
 - Bilingual SVG diagrams, comparison and performance guides, Biome linting, package and release checks, and CI, Pages, and tag release workflows.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/BlueHeartsWorkShop/konva-editable-text/releases/tag/v0.1.0

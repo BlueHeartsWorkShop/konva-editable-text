@@ -1,4 +1,4 @@
-// Check version, bilingual changelogs, and relative Markdown links before a release.
+// Check version, bilingual changelogs, and repository Markdown links before a release.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -73,6 +73,10 @@ const linkPatterns = [
   /^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)>?/gm, // reference definitions
   /\s(?:src|href|srcset)="([^"]+)"/g, // embedded HTML
 ];
+const repositoryLinkPrefixes = [
+  'https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/',
+  'https://raw.githubusercontent.com/BlueHeartsWorkShop/konva-editable-text/main/',
+];
 let links = 0;
 for (const file of markdownFiles) {
   const text = read(file)
@@ -80,10 +84,13 @@ for (const file of markdownFiles) {
     .replace(/`[^`\n]*`/g, '');
   for (const pattern of linkPatterns) {
     for (const [, target] of text.matchAll(pattern)) {
-      if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('#')) continue;
+      const prefix = repositoryLinkPrefixes.find((prefix) => target.startsWith(prefix));
+      if (!prefix && (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('#'))) continue;
       links++;
-      const path = decodeURIComponent(target.split(/[?#]/)[0]);
-      if (!existsSync(resolve(root, dirname(file), path))) errors.push(`${file}: broken relative link "${target}"`);
+      const path = decodeURIComponent(target.slice(prefix?.length ?? 0).split(/[?#]/)[0]);
+      if (!existsSync(resolve(root, prefix ? '.' : dirname(file), path))) {
+        errors.push(`${file}: broken ${prefix ? 'repository' : 'relative'} link "${target}"`);
+      }
     }
   }
 }
@@ -98,4 +105,4 @@ if (errors.length > 0) {
   for (const error of errors) console.error(error);
   process.exit(1);
 }
-console.log(`Release check passed (v${version}, ${markdownFiles.length} Markdown files, ${links} relative links)`);
+console.log(`Release check passed (v${version}, ${markdownFiles.length} Markdown files, ${links} repository links)`);

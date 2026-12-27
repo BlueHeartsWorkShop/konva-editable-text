@@ -124,3 +124,79 @@ function dispose() {
 ```
 
 React에서는 훅의 `undo`와 `redo`를 버튼에 바로 연결하고 `canUndo`와 `canRedo`로 비활성 상태를 설정합니다. 코드에서 실행 취소나 다시 실행을 호출하면 열린 편집을 취소합니다. 도구 모음 버튼을 누르는 등 textarea 바깥에서 포인터를 누르면 버튼의 클릭 핸들러가 실행되기 전에 편집이 확정될 수 있습니다.
+
+## 편집 가능한 텍스트 노드 여러 개 관리
+
+같은 Stage와 연결된 Layer에 텍스트 노드마다 컨트롤러를 하나 만듭니다. 선택하거나 편집을 시작할 때 다른 컨트롤러의 선택을 해제합니다. `deselect()`는 해당 컨트롤러의 진행 중인 편집을 확정하고 Transformer를 숨깁니다. 각 컨트롤러가 Stage에서 두 손가락 제스처를 독립적으로 처리하므로 이 예제에서는 내장 핀치와 회전을 끕니다.
+
+```js
+import { DEFAULT_TEXT_SNAPSHOT, EditableTextController } from 'konva-editable-text';
+
+const controllers = ['Title', 'Caption'].map(
+  (text, index) =>
+    new EditableTextController(stage, layer, {
+      ...DEFAULT_TEXT_SNAPSHOT,
+      text,
+      x: 40,
+      y: 40 + index * 64,
+      gesture: { enablePinch: false, enableRotate: false },
+    }),
+);
+
+const unsubscribe = controllers.map((controller) => {
+  let wasSelected = controller.isSelected;
+  let wasEditing = controller.isEditing;
+
+  return controller.subscribe(() => {
+    const { isSelected, isEditing } = controller;
+    const activated = (isSelected && !wasSelected) || (isEditing && !wasEditing);
+    wasSelected = isSelected;
+    wasEditing = isEditing;
+    if (activated) {
+      for (const sibling of controllers) {
+        if (sibling !== controller) sibling.deselect();
+      }
+    }
+  });
+});
+
+function disposeEditors() {
+  for (const stop of unsubscribe) stop();
+  for (const controller of [...controllers].reverse()) controller.destroy();
+}
+```
+
+## Stage 확대 및 이동 연동
+
+데모는 컨테이너 크기로 Stage 크기를 맞추고 뷰포트 중심을 기준으로 확대되도록 배율과 위치를 설정합니다. 확대 상태나 컨테이너 크기가 바뀔 때 같은 갱신을 실행합니다. 앱에서 직접 화면을 이동하려면 이동 오프셋으로 `stage.position()`을 갱신합니다. 열린 textarea는 Stage 변경을 CSS 픽셀 단위로 따라갑니다. [데모 구현](../demo/main.ts)
+
+```js
+function syncStage(zoomed) {
+  stage.size({ width: container.clientWidth, height: container.clientHeight });
+  const scale = zoomed ? 1.5 : 1;
+  stage.scale({ x: scale, y: scale });
+  stage.position({
+    x: (stage.width() * (1 - scale)) / 2,
+    y: (stage.height() * (1 - scale)) / 2,
+  });
+}
+```
+
+## 웹 글꼴 로드 기다리기
+
+CSS `@font-face`로 글꼴을 등록한 뒤 초기 텍스트를 전달해 사용할 글꼴을 로드합니다. 글꼴이 유니코드 범위별로 나뉘어 있으면 초기 텍스트에 해당하는 글꼴을 선택하는 데 이 인수가 쓰입니다. 로드가 끝나면 상자를 측정하고 측정한 크기를 컨트롤러에 전달합니다. [FontFaceSet.load()](https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/load)
+
+```js
+import { DEFAULT_TEXT_SNAPSHOT, EditableTextController, measureTextBox } from 'konva-editable-text';
+
+const options = {
+  ...DEFAULT_TEXT_SNAPSHOT,
+  text: 'Editable text · 편집 가능한 텍스트',
+  fontFamily: '"Noto Sans KR"',
+  fontSize: 24,
+};
+
+await document.fonts.load(`${options.fontStyle} ${options.fontSize}px ${options.fontFamily}`, options.text);
+const { width, height } = measureTextBox(options.text, { ...options, minWidth: options.fontSize });
+const editor = new EditableTextController(stage, layer, { ...options, width, height });
+```

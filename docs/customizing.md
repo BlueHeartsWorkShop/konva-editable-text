@@ -124,3 +124,79 @@ function dispose() {
 ```
 
 In React, bind the hook's `undo` and `redo` directly to the buttons and disable them using `canUndo` and `canRedo`. Undo and Redo cancel an open edit when invoked programmatically. A pointer press outside the textarea, including a click on a toolbar button, can commit the edit before the button's click handler runs.
+
+## Manage multiple editable text nodes
+
+Create one controller per text node on the same Stage and attached Layer. Deselect siblings when selection or editing begins. `deselect()` commits a sibling's active edit and hides its Transformer. This setup disables built-in pinch and rotation because each controller independently handles two-finger gestures on the Stage.
+
+```js
+import { DEFAULT_TEXT_SNAPSHOT, EditableTextController } from 'konva-editable-text';
+
+const controllers = ['Title', 'Caption'].map(
+  (text, index) =>
+    new EditableTextController(stage, layer, {
+      ...DEFAULT_TEXT_SNAPSHOT,
+      text,
+      x: 40,
+      y: 40 + index * 64,
+      gesture: { enablePinch: false, enableRotate: false },
+    }),
+);
+
+const unsubscribe = controllers.map((controller) => {
+  let wasSelected = controller.isSelected;
+  let wasEditing = controller.isEditing;
+
+  return controller.subscribe(() => {
+    const { isSelected, isEditing } = controller;
+    const activated = (isSelected && !wasSelected) || (isEditing && !wasEditing);
+    wasSelected = isSelected;
+    wasEditing = isEditing;
+    if (activated) {
+      for (const sibling of controllers) {
+        if (sibling !== controller) sibling.deselect();
+      }
+    }
+  });
+});
+
+function disposeEditors() {
+  for (const stop of unsubscribe) stop();
+  for (const controller of [...controllers].reverse()) controller.destroy();
+}
+```
+
+## Coordinate Stage zoom and pan
+
+The demo sizes the Stage from its container and sets its scale and position to zoom around the viewport center. Run the same update when the zoom toggle or container size changes. For app-controlled pan, update `stage.position()` with your pan offset. The open textarea follows these Stage changes in CSS pixels. [Demo implementation](../demo/main.ts)
+
+```js
+function syncStage(zoomed) {
+  stage.size({ width: container.clientWidth, height: container.clientHeight });
+  const scale = zoomed ? 1.5 : 1;
+  stage.scale({ x: scale, y: scale });
+  stage.position({
+    x: (stage.width() * (1 - scale)) / 2,
+    y: (stage.height() * (1 - scale)) / 2,
+  });
+}
+```
+
+## Wait for web fonts
+
+After registering the font with CSS `@font-face`, load the intended face using the initial text, which helps select the matching faces when the font uses Unicode ranges. Measure the box after the load and pass the measured dimensions to the controller. [FontFaceSet.load()](https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/load)
+
+```js
+import { DEFAULT_TEXT_SNAPSHOT, EditableTextController, measureTextBox } from 'konva-editable-text';
+
+const options = {
+  ...DEFAULT_TEXT_SNAPSHOT,
+  text: 'Editable text · 편집 가능한 텍스트',
+  fontFamily: '"Noto Sans KR"',
+  fontSize: 24,
+};
+
+await document.fonts.load(`${options.fontStyle} ${options.fontSize}px ${options.fontFamily}`, options.text);
+const { width, height } = measureTextBox(options.text, { ...options, minWidth: options.fontSize });
+const editor = new EditableTextController(stage, layer, { ...options, width, height });
+```

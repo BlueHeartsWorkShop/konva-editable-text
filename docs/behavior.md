@@ -2,6 +2,23 @@
 
 [한국어](./behavior.ko.md) · [← README](../README.md)
 
+## Keyboard shortcuts and pointer interactions
+
+The keyboard shortcuts apply to the focused textarea after the IME guard clears.
+
+| Input                        | Action                                                                                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Click / Tap                  | Select the text and show its Transformer. A tap away from the text and its Transformer deselects it.                                                                                    |
+| Double-click / Double-tap    | Select the text and open the inline textarea.                                                                                                                                           |
+| Drag                         | Select and move the text. When released, apply bounds correction and record the settled position in history.                                                                            |
+| Corner anchor drag           | Resize proportionally with the default Transformer. The controller updates the font size and box dimensions and resets both node scales to 1.                                           |
+| Two-finger pinch / rotate    | Resize or rotate around the text's starting visual center. The gesture can start when the text is selected or when the starting midpoint hits it. Both gestures are enabled by default. |
+| Enter                        | Insert a newline by default. With `overlay.submitOnEnter: true`, commit the edit.                                                                                                       |
+| Shift+Enter                  | Insert a newline in either mode. Holding Ctrl or Cmd still commits.                                                                                                                     |
+| Ctrl+Enter / Cmd+Enter       | Commit the edit in either mode.                                                                                                                                                         |
+| Escape                       | Cancel the edit and restore the pre-edit state.                                                                                                                                         |
+| Outside pointer press / Blur | Commit when the pointer is pressed outside the textarea or the textarea loses focus.                                                                                                    |
+
 ## Corner resizing
 
 The Transformer starts with four corner anchors, a locked aspect ratio, and flipping disabled. On `transform` and again on `transformend`, the controller absorbs scale into the font size. The factor is `abs(scaleY)` when it differs from 1 by at least `1e-6` in the signed scale, or `abs(scaleX)` otherwise. When both signed scales are within that tolerance, the controller simply sets both to 1.
@@ -22,6 +39,8 @@ computeCenterLockedPosition  P′ = C − Rθ(w′ / 2, h′ / 2)
 The new dimensions `w′` and `h′` share center `C` and keep the original rotation. The helpers accept degrees and convert to radians internally. With `keepCenterOnResize: false`, the original top-left stays fixed as the box grows.
 
 ![Naive versus center-locked expansion](./images/rotation-center-lock-en.svg)
+
+![Inline textarea aligned to rotated canvas text](./images/demo-inline-edit.png)
 
 ## Stage boundaries and return animation
 
@@ -54,4 +73,4 @@ DOM positions and transforms use CSS pixels on HiDPI screens. `computeOverlayTra
 
 With virtual keyboard adjustment enabled, `visualViewport` resize and scroll also recompute the layout. A focused textarea can shift vertically toward the visible viewport with an 8 CSS px inset. This CSS translation leaves the Konva node coordinates intact. The editor clears it and removes the listeners when the session ends.
 
-[API reference](./api.md) · [Customizing](./customizing.md)
+[API reference](./api.md) · [Customizing](./customizing.md) · [Troubleshooting](./troubleshooting.md)
