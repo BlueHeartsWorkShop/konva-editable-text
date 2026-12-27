@@ -1,5 +1,6 @@
 # konva-editable-text
 
+[![npm](https://img.shields.io/npm/v/konva-editable-text?label=npm)](https://www.npmjs.com/package/konva-editable-text)
 [![CI](https://img.shields.io/github/actions/workflow/status/BlueHeartsWorkShop/konva-editable-text/ci.yml?branch=main&label=CI)](https://github.com/BlueHeartsWorkShop/konva-editable-text/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178C6)
