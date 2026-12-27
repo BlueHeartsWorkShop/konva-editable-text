@@ -6,6 +6,13 @@
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-27
+
+### 변경
+
+- `package.json`의 npm 검색용 `keywords`(26개)와 `description`을 확장해 인라인 편집, 한국어·CJK IME 보호, 멀티터치 핀치/회전, 경계 보정, 실행 취소/다시 실행, React 지원을 명확히 반영.
+- GitHub Pages 라이브 데모에 SEO 메타 태그, Open Graph / Twitter Card 메타데이터, JSON-LD `SoftwareApplication` 구조화 데이터, `robots.txt`, `sitemap.xml` 추가.
+
 ## [0.1.2] - 2026-12-27
 
 ### 추가
@@ -39,7 +46,8 @@
 - `useEditableText`와 `EditableTextCanvas`를 통한 React 연동 및 두 진입점의 ESM, CommonJS, TypeScript 선언 파일(`import`와 `require`의 타입 조건 분리).
 - 두 언어 SVG 다이어그램, 비교·성능 문서, Biome 검사, 패키지·릴리스 검증, CI·Pages·태그 릴리스 워크플로.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/BlueHeartsWorkShop/konva-editable-text/releases/tag/v0.1.0

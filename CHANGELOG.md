@@ -6,6 +6,13 @@ This document records notable changes to `konva-editable-text`. It follows [Keep
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-27
+
+### Changed
+
+- Expanded npm package `keywords` (26 discoverability terms) and `description` in `package.json` to highlight inline editing, Korean/CJK IME guard, multi-touch pinch/rotate, bounds clamping, undo/redo, and React support.
+- Added SEO meta tags, Open Graph / Twitter Card metadata, JSON-LD `SoftwareApplication` structured data, `robots.txt`, and `sitemap.xml` to the live GitHub Pages demo.
+
 ## [0.1.2] - 2026-12-27
 
 ### Added
@@ -39,7 +46,8 @@ This document records notable changes to `konva-editable-text`. It follows [Keep
 - React integration through `useEditableText` and `EditableTextCanvas`, with ESM, CommonJS, and TypeScript declarations for both entry points, with separate type conditions for `import` and `require`.
 - Bilingual SVG diagrams, comparison and performance guides, Biome linting, package and release checks, and CI, Pages, and tag release workflows.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/BlueHeartsWorkShop/konva-editable-text/releases/tag/v0.1.0
