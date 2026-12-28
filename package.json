@@ -78,7 +78,11 @@
   },
   "files": [
     "dist",
-    "README.ko.md"
+    "README.ko.md",
+    "README.md",
+    "CHANGELOG.md",
+    "CHANGELOG.ko.md",
+    "LICENSE"
   ],
   "peerDependencies": {
     "konva": ">=9.0.0",

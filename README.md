@@ -236,6 +236,13 @@ pnpm exec playwright install chromium
 
 Include the browser, package version, and a minimal reproduction when filing an issue. [GitHub Issues](https://github.com/BlueHeartsWorkShop/konva-editable-text/issues)
 
+
+## Engineering Note
+
+Read the full architecture deep dive and design trade-offs on the engineering blog:
+
+- [Why Typing Korean on HTML5 Canvas Breaks Text — IME-Aware Konva Editing](https://blueheartsworkshop.github.io/notes/konva-editable-text-ime.html)
+
 ## License
 
 [MIT](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/LICENSE) © 2026 konva-editable-text contributors

@@ -236,6 +236,13 @@ pnpm exec playwright install chromium
 
 문제를 제보할 때는 브라우저와 패키지 버전, 최소 재현 예제를 함께 남겨 주세요. [GitHub Issues](https://github.com/BlueHeartsWorkShop/konva-editable-text/issues)
 
+
+## 엔지니어링 노트
+
+설계 배경과 핵심 아키텍처 트레이드오프는 기술 블로그에서 자세히 다룹니다:
+
+- [캔버스 위에서 한글을 치면 왜 자꾸 글자가 꼬일까](https://blueheartsworkshop.github.io/notes/konva-editable-text-ime.html)
+
 ## 라이선스
 
 [MIT](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/LICENSE) © 2026 konva-editable-text contributors
