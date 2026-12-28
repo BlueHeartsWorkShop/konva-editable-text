@@ -7,6 +7,8 @@ import { chromium } from '@playwright/test';
 
 const root = resolve(import.meta.dirname, '..');
 const url = 'http://127.0.0.1:4174/';
+const overviewPath = resolve(root, 'docs/images/demo-overview.png');
+const inlineEditPath = resolve(root, 'docs/images/demo-inline-edit.png');
 
 async function waitForDemo(server, isListening) {
   const signal = AbortSignal.timeout(15_000);
@@ -78,15 +80,17 @@ try {
     });
     await page.locator('#export').click();
     await page.waitForTimeout(150);
-    await page.locator('main').screenshot({ path: resolve(root, 'docs/images/demo-overview.png') });
+    await page.locator('main').screenshot({ path: overviewPath });
+    console.log(overviewPath);
 
     await page.evaluate(() => window.__controller.startEditing());
-    await page.waitForTimeout(150);
     await page.locator('textarea:not(#snapshot)').evaluate((textarea) => {
       textarea.focus({ preventScroll: true });
       textarea.setSelectionRange(textarea.value.lastIndexOf('\n') + 1, textarea.value.length);
     });
-    await page.locator('#stage').screenshot({ path: resolve(root, 'docs/images/demo-inline-edit.png') });
+    await page.waitForTimeout(150);
+    await page.locator('section[aria-label="Editable text canvas"]').screenshot({ path: inlineEditPath });
+    console.log(inlineEditPath);
   } finally {
     await browser.close();
   }

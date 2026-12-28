@@ -6,6 +6,13 @@ This document records notable changes to `konva-editable-text`. It follows [Keep
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-28
+
+### Changed
+
+- Updated `scripts/capture-doc-media.mjs` to capture `section[aria-label="Editable text canvas"]` after focus settle and log output screenshot paths.
+- Clarified repository URL vs. relative link error messages in `scripts/check-release.mjs`.
+
 ## [0.1.3] - 2026-12-27
 
 ### Changed
@@ -46,7 +53,8 @@ This document records notable changes to `konva-editable-text`. It follows [Keep
 - React integration through `useEditableText` and `EditableTextCanvas`, with ESM, CommonJS, and TypeScript declarations for both entry points, with separate type conditions for `import` and `require`.
 - Bilingual SVG diagrams, comparison and performance guides, Biome linting, package and release checks, and CI, Pages, and tag release workflows.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.0...v0.1.1

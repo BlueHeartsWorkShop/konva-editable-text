@@ -89,7 +89,7 @@ for (const file of markdownFiles) {
       links++;
       const path = decodeURIComponent(target.slice(prefix?.length ?? 0).split(/[?#]/)[0]);
       if (!existsSync(resolve(root, prefix ? '.' : dirname(file), path))) {
-        errors.push(`${file}: broken ${prefix ? 'repository' : 'relative'} link "${target}"`);
+        errors.push(`${file}: ${prefix ? 'broken repo URL' : 'broken relative link'} "${target}"`);
       }
     }
   }

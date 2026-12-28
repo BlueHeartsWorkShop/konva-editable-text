@@ -1,6 +1,6 @@
 {
   "name": "konva-editable-text",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Editable Konva text with center-locked inline textarea editing, Korean/CJK IME guard, multi-touch pinch/rotate gestures, bounds clamping, undo/redo, and React support.",
   "keywords": [
     "konva",

@@ -6,6 +6,13 @@
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-28
+
+### 변경
+
+- `scripts/capture-doc-media.mjs`에서 포커스 안정화 후 `section[aria-label="Editable text canvas"]` 영역을 캡처하고 출력 경로를 로깅하도록 개선.
+- `scripts/check-release.mjs`에서 저장소 URL과 상대 링크 오류 메시지를 명확히 구분하도록 수정.
+
 ## [0.1.3] - 2026-12-27
 
 ### 변경
@@ -46,7 +53,8 @@
 - `useEditableText`와 `EditableTextCanvas`를 통한 React 연동 및 두 진입점의 ESM, CommonJS, TypeScript 선언 파일(`import`와 `require`의 타입 조건 분리).
 - 두 언어 SVG 다이어그램, 비교·성능 문서, Biome 검사, 패키지·릴리스 검증, CI·Pages·태그 릴리스 워크플로.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.0...v0.1.1
