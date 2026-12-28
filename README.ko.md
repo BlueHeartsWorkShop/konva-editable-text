@@ -236,7 +236,6 @@ pnpm exec playwright install chromium
 
 문제를 제보할 때는 브라우저와 패키지 버전, 최소 재현 예제를 함께 남겨 주세요. [GitHub Issues](https://github.com/BlueHeartsWorkShop/konva-editable-text/issues)
 
-
 ## 엔지니어링 노트
 
 설계 배경과 핵심 아키텍처 트레이드오프는 기술 블로그에서 자세히 다룹니다:
