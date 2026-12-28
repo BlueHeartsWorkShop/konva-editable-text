@@ -13,6 +13,7 @@ export class ImeGuard {
     return (
       this.composing ||
       event.isComposing ||
+      event.key === 'Process' ||
       event.keyCode === 229 ||
       Math.abs(event.timeStamp - this.lastCompositionEndAt) < 50
     );

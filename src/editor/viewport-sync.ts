@@ -14,19 +14,19 @@ export interface OverlayTransform {
 
 export function getOverlayLayout(node: Konva.Text): { box: OverlayTransform; transform: string } {
   const stage = node.getStage();
-  const container = stage?.container().getBoundingClientRect();
+  const container = stage?.container()?.getBoundingClientRect();
   const content = stage?.getContent();
   const contentRect = content?.getBoundingClientRect();
   const rect = contentRect && (contentRect.width || contentRect.height) ? contentRect : container;
-  const cssX = content && rect ? rect.width / content.clientWidth || 1 : 1;
-  const cssY = content && rect ? rect.height / content.clientHeight || 1 : 1;
+  const cssX = content && rect && content.clientWidth > 0 ? rect.width / content.clientWidth || 1 : 1;
+  const cssY = content && rect && content.clientHeight > 0 ? rect.height / content.clientHeight || 1 : 1;
   const absolute = node.getAbsoluteTransform();
   const [a = 1, b = 0, c = 0, d = 1, x = 0, y = 0] = absolute.getMatrix();
   const cssMatrix = [a * cssX, b * cssY, c * cssX, d * cssY, x * cssX, y * cssY];
   const { scaleX, scaleY, rotation, skewX, skewY } =
     cssX === 1 && cssY === 1 ? absolute.decompose() : new KonvaRuntime.Transform(cssMatrix).decompose();
   const degrees = KonvaRuntime.angleDeg ? rotation : (rotation * 180) / Math.PI;
-  const view = stage?.container().ownerDocument.defaultView;
+  const view = stage?.container()?.ownerDocument.defaultView;
   return {
     box: {
       left: (rect?.left ?? 0) + x * cssX,

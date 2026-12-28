@@ -37,7 +37,12 @@ function estimateWidth(line: string, fontSize: number): number {
 }
 
 export function measureTextBox(text: string, style: TextBoxStyle): TextMetricsResult {
-  const { fontSize, fontFamily, fontStyle = 'normal', lineHeight = 1, padding = 0, minWidth = 1 } = style;
+  const { fontFamily, fontStyle = 'normal' } = style;
+  const fontSize = Number.isFinite(style.fontSize) && style.fontSize > 0 ? style.fontSize : 1;
+  const lineHeight =
+    Number.isFinite(style.lineHeight) && (style.lineHeight ?? 0) > 0 ? (style.lineHeight as number) : 1;
+  const padding = Number.isFinite(style.padding) && (style.padding ?? 0) > 0 ? (style.padding as number) : 0;
+  const minWidth = Number.isFinite(style.minWidth) && (style.minWidth ?? 0) > 0 ? (style.minWidth as number) : 1;
   const lines = text.split('\n');
   const canvas = measurementContext();
   if (canvas) canvas.font = `${fontStyle} ${fontSize}px ${fontFamily}`;

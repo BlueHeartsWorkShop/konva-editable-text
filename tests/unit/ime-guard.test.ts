@@ -27,6 +27,7 @@ describe('ImeGuard', () => {
     const legacy = keyAt(10);
     Object.defineProperty(legacy, 'keyCode', { value: 229 });
     expect(guard.isComposing(legacy)).toBe(true);
+    expect(guard.isComposing(keyAt(10, { key: 'Process' }))).toBe(true);
   });
 
   it('tracks composition and handles Safari timestamp ordering', () => {

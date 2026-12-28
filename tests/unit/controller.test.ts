@@ -6,6 +6,7 @@ import {
   computeOverlayTransform,
   DEFAULT_TEXT_SNAPSHOT,
   EditableTextController,
+  measureTextBox,
   topLeftToCenter,
 } from '../../src';
 
@@ -175,4 +176,199 @@ it('keeps a focused textarea above a shrunken visual viewport and detaches liste
   expect(textarea.style.translate).toBe('');
   viewport.dispatchEvent(new Event('resize'));
   expect(onUpdate).toHaveBeenCalledTimes(3);
+});
+
+describe('EditableTextController regression and coverage paths', () => {
+  it('cleans up inline textarea and skips callbacks when textNode or stage is destroyed externally', () => {
+    const onEditEnd = vi.fn();
+    const localController = new EditableTextController(stage, layer, {
+      ...DEFAULT_TEXT_SNAPSHOT,
+      text: 'External Destroy',
+      onEditEnd,
+    });
+    localController.startEditing();
+    expect(document.querySelector('textarea')).toBeInstanceOf(HTMLTextAreaElement);
+    expect(localController.isEditing).toBe(true);
+
+    stage.destroy();
+    expect(document.querySelector('textarea')).toBeNull();
+    expect(localController.isEditing).toBe(false);
+    expect(onEditEnd).not.toHaveBeenCalled();
+  });
+
+  it('ignores public API calls after destroy and prevents re-entrant startEditing', () => {
+    const before = controller.getSnapshot();
+    const onEditStart = vi.fn();
+    let reentered = false;
+    const reentrantController = new EditableTextController(stage, layer, {
+      ...DEFAULT_TEXT_SNAPSHOT,
+      text: 'Reentrant',
+      onChange: () => {
+        if (!reentered) {
+          reentered = true;
+          reentrantController.startEditing();
+        }
+      },
+      onEditStart,
+    });
+
+    reentrantController.startEditing();
+    expect(onEditStart).toHaveBeenCalledTimes(1);
+    reentrantController.destroy();
+
+    const listener = vi.fn();
+    const unsub = reentrantController.subscribe(listener);
+    unsub();
+    reentrantController.loadSnapshot({ ...before, text: 'After destroy' });
+    reentrantController.fromJSON(JSON.stringify({ ...before, text: 'JSON after destroy' }));
+    reentrantController.undo();
+    reentrantController.redo();
+    reentrantController.deselect();
+    expect(listener).not.toHaveBeenCalled();
+  });
+
+  it('guards non-finite and negative scales and preserves minWidth on empty text resize', () => {
+    const node = controller.textNode;
+    const before = controller.getSnapshot();
+
+    node.scale({ x: Number.NaN, y: Number.POSITIVE_INFINITY });
+    node.fire('transform');
+    expect(node.scale()).toEqual({ x: 1, y: 1 });
+    expect(Number.isFinite(node.x())).toBe(true);
+    expect(Number.isFinite(node.y())).toBe(true);
+
+    node.text('');
+    node.scale({ x: -1.5, y: -1.5 });
+    node.fire('transform');
+    expect(node.scale()).toEqual({ x: 1, y: 1 });
+    expect(node.width()).toBeGreaterThanOrEqual(node.fontSize());
+    expect(Number.isFinite(node.x())).toBe(true);
+    expect(Number.isFinite(node.y())).toBe(true);
+
+    controller.loadSnapshot(before, false);
+    const metrics = measureTextBox('Hello', {
+      fontSize: Number.NaN,
+      fontFamily: 'sans-serif',
+      lineHeight: -2,
+      padding: -10,
+      minWidth: Number.NaN,
+    });
+    expect(Number.isFinite(metrics.width)).toBe(true);
+    expect(Number.isFinite(metrics.height)).toBe(true);
+    expect(metrics.width).toBeGreaterThanOrEqual(1);
+    expect(metrics.height).toBeGreaterThanOrEqual(1);
+  });
+
+  it('handles overlay whiteSpace, outside click commit, Enter/Ctrl+Enter, IME guard, and keepCenterOnResize=false', () => {
+    const localController = new EditableTextController(stage, layer, {
+      ...DEFAULT_TEXT_SNAPSHOT,
+      x: 100,
+      y: 100,
+      width: 60,
+      height: 24,
+      text: 'Alpha',
+      overlay: { submitOnEnter: true, keepCenterOnResize: false },
+    });
+
+    localController.startEditing();
+    const ta1 = document.querySelector('textarea');
+    expect(ta1).toBeInstanceOf(HTMLTextAreaElement);
+    if (!ta1) throw new Error('Expected textarea');
+    expect(ta1.style.whiteSpace).toBe('pre');
+
+    ta1.value = 'Alpha\nBeta';
+    ta1.dispatchEvent(new Event('input'));
+    expect(localController.getSnapshot().x).toBe(100);
+    expect(localController.getSnapshot().y).toBe(100);
+
+    // Enter during composition must NOT commit
+    ta1.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true }));
+    expect(localController.isEditing).toBe(true);
+
+    // Plain Enter with submitOnEnter commits
+    ta1.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    expect(localController.isEditing).toBe(false);
+    expect(localController.getSnapshot().text).toBe('Alpha\nBeta');
+
+    // Outside pointerdown commits
+    localController.startEditing();
+    const ta2 = document.querySelector('textarea');
+    if (!ta2) throw new Error('Expected textarea');
+    ta2.value = 'Outside';
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    expect(localController.isEditing).toBe(false);
+    expect(localController.getSnapshot().text).toBe('Outside');
+
+    // Ctrl+Enter commits
+    localController.startEditing();
+    const ta3 = document.querySelector('textarea');
+    if (!ta3) throw new Error('Expected textarea');
+    ta3.value = 'CtrlEnter';
+    ta3.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true }));
+    expect(localController.isEditing).toBe(false);
+    expect(localController.getSnapshot().text).toBe('CtrlEnter');
+
+    localController.destroy();
+  });
+
+  it('handles zero clientWidth in overlay layout and null content in hitTest', () => {
+    const content = stage.getContent();
+    vi.spyOn(content, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 20, 300, 200));
+    vi.spyOn(content, 'clientWidth', 'get').mockReturnValue(0);
+    vi.spyOn(content, 'clientHeight', 'get').mockReturnValue(0);
+    const box = computeOverlayTransform(controller.textNode);
+    expect(Number.isFinite(box.scaleX)).toBe(true);
+    expect(Number.isFinite(box.scaleY)).toBe(true);
+
+    const internal = controller as unknown as {
+      hitTest: (p: { x: number; y: number }) => KonvaTypes.Shape | null;
+      handleTap: (p: { x: number; y: number }, dbl?: boolean) => void;
+    };
+    vi.spyOn(stage, 'getIntersection').mockReturnValue(controller.textNode);
+    internal.handleTap({ x: 50, y: 50 }, false);
+    expect(controller.isSelected).toBe(true);
+    internal.handleTap({ x: 50, y: 50 }, true);
+    expect(controller.isEditing).toBe(true);
+
+    vi.spyOn(stage, 'getContent').mockReturnValue(null as unknown as HTMLDivElement);
+    expect(internal.hitTest({ x: 10, y: 10 })).toBeNull();
+  });
+
+  it('runs animated bounds-clamp Tween and handles two-pointer gesture commit/cancel', () => {
+    const onTransformEnd = vi.fn();
+    const tweenController = new EditableTextController(stage, layer, {
+      ...DEFAULT_TEXT_SNAPSHOT,
+      x: 50,
+      y: 50,
+      width: 60,
+      height: 24,
+      text: 'Tween',
+      bounds: { animate: true, duration: 0.05 },
+      onTransformEnd,
+    });
+    const internal = tweenController as unknown as {
+      beginGesture: (center: { x: number; y: number }) => void;
+      updateGesture: (t: { scale: number; rotation: number }) => void;
+      endGesture: (cancelled: boolean) => void;
+    };
+
+    vi.spyOn(stage, 'getIntersection').mockReturnValue(tweenController.textNode);
+    tweenController.select();
+    const start = tweenController.getSnapshot();
+    internal.beginGesture({ x: 60, y: 60 });
+    internal.updateGesture({ scale: 1.5, rotation: 30 });
+    expect(tweenController.getSnapshot().rotation).toBeCloseTo(30);
+    internal.endGesture(true);
+    expect(tweenController.getSnapshot()).toEqual(start);
+
+    internal.beginGesture({ x: 60, y: 60 });
+    internal.updateGesture({ scale: 1.25, rotation: 15 });
+    internal.endGesture(false);
+    expect(onTransformEnd).toHaveBeenCalledTimes(1);
+
+    // Out-of-bounds drag triggers Tween clamp
+    tweenController.textNode.position({ x: -100, y: -100 });
+    tweenController.textNode.fire('dragend');
+    tweenController.destroy();
+  });
 });

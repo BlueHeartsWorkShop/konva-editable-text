@@ -22,6 +22,7 @@ export class EditableTextController {
   private readonly pointerEngine: PointerEngine;
   private readonly unsubscribeHistory: () => void;
   private readonly listeners = new Set<() => void>();
+  private readonly restoreTextNodeDestroy: () => void;
   private gestureStart: EditableTextSnapshot | undefined;
   private clampTween: Konva.Tween | undefined;
   private destroyed = false;
@@ -70,6 +71,24 @@ export class EditableTextController {
       this.finishInteraction(true);
     });
     this.textNode.on('dblclick.editableText dbltap.editableText', () => this.startEditing());
+    this.textNode.on('destroy.editableText', () => this.destroy());
+    // Konva does not emit a 'destroy' event when stage/layer/node.destroy() is called.
+    const hadOwnDestroy = Object.hasOwn(this.textNode, 'destroy');
+    const previousDestroy = this.textNode.destroy;
+    const wrappedDestroy: typeof this.textNode.destroy = () => {
+      if (!this.destroyed) this.destroy();
+      return previousDestroy.call(this.textNode);
+    };
+    this.textNode.destroy = wrappedDestroy;
+    this.restoreTextNodeDestroy = () => {
+      if (this.textNode.destroy === wrappedDestroy) {
+        if (hadOwnDestroy) {
+          this.textNode.destroy = previousDestroy;
+        } else {
+          delete (this.textNode as { destroy?: unknown }).destroy;
+        }
+      }
+    };
 
     this.pointerEngine = new PointerEngine(
       stage.container(),
@@ -112,6 +131,7 @@ export class EditableTextController {
   }
 
   loadSnapshot(snapshot: EditableTextSnapshot, recordHistory = true): void {
+    if (this.destroyed) return;
     this.stopEditing(false);
     this.settleBounds();
     this.gestureStart = undefined;
@@ -126,16 +146,19 @@ export class EditableTextController {
   }
 
   fromJSON(json: string): void {
+    if (this.destroyed) return;
     this.loadSnapshot(deserializeEditableText(json));
   }
 
   undo(): void {
+    if (this.destroyed) return;
     this.stopEditing(false);
     this.settleBounds();
     this.history.undo();
   }
 
   redo(): void {
+    if (this.destroyed) return;
     this.stopEditing(false);
     this.settleBounds();
     this.history.redo();
@@ -149,6 +172,7 @@ export class EditableTextController {
   }
 
   deselect(): void {
+    if (this.destroyed) return;
     this.stopEditing();
     if (!this.isSelected) return;
     this.transformer.nodes([]);
@@ -160,6 +184,7 @@ export class EditableTextController {
     if (this.destroyed || this.isEditing || this.gestureStart) return;
     this.settleBounds();
     this.select();
+    if (this.destroyed || this.isEditing || this.gestureStart) return;
     this.overlay.start();
     if (this.isEditing) {
       this.notify();
@@ -172,6 +197,7 @@ export class EditableTextController {
   }
 
   subscribe(listener: () => void): () => void {
+    if (this.destroyed) return () => {};
     this.listeners.add(listener);
     return () => {
       this.listeners.delete(listener);
@@ -188,6 +214,7 @@ export class EditableTextController {
     this.overlay.destroy();
     this.unsubscribeHistory();
     this.listeners.clear();
+    this.restoreTextNodeDestroy();
     this.transformer.destroy();
     this.textNode.destroy();
   }
@@ -212,15 +239,27 @@ export class EditableTextController {
   private normalizeScale(): void {
     const node = this.textNode;
     const { x: scaleX, y: scaleY } = node.scale();
-    if (Math.abs(scaleX - 1) < tolerance && Math.abs(scaleY - 1) < tolerance) {
+    if (
+      !Number.isFinite(scaleX) ||
+      !Number.isFinite(scaleY) ||
+      (Math.abs(scaleX - 1) < tolerance && Math.abs(scaleY - 1) < tolerance)
+    ) {
       node.scale({ x: 1, y: 1 });
       return;
     }
 
     const factor = Math.abs(scaleY - 1) >= tolerance ? Math.abs(scaleY) : Math.abs(scaleX);
+    if (!Number.isFinite(factor) || factor <= 0) {
+      node.scale({ x: 1, y: 1 });
+      return;
+    }
     const fontSize = this.fontSize(node.fontSize() * factor);
-    const { width, height } = measureTextBox(node.text(), { ...this.getSnapshot(), fontSize });
-    const scaled = { ...node.position(), width: node.width() * scaleX, height: node.height() * scaleY };
+    const { width, height } = measureTextBox(node.text(), { ...this.getSnapshot(), fontSize, minWidth: fontSize });
+    const scaled = {
+      ...node.position(),
+      width: node.width() * Math.abs(scaleX),
+      height: node.height() * Math.abs(scaleY),
+    };
     const position = computeCenterLockedPosition(scaled, { width, height }, node.rotation());
     node.setAttrs({ ...position, width, height, fontSize, scaleX: 1, scaleY: 1 });
     this.transformer.forceUpdate();
@@ -241,6 +280,7 @@ export class EditableTextController {
     const y = localY + viewport.y;
     const { animate = true, duration = 0.2 } = this.options.bounds ?? {};
     const finish = () => {
+      if (this.destroyed) return;
       this.clampTween?.destroy();
       this.clampTween = undefined;
       const current = this.getSnapshot();
@@ -290,9 +330,10 @@ export class EditableTextController {
 
   private hitTest(point: Point): Konva.Shape | null {
     const content = this.stage.getContent();
+    if (!content) return null;
     const rect = content.getBoundingClientRect();
-    const scaleX = rect.width / content.clientWidth || 1;
-    const scaleY = rect.height / content.clientHeight || 1;
+    const scaleX = content.clientWidth > 0 ? rect.width / content.clientWidth || 1 : 1;
+    const scaleY = content.clientHeight > 0 ? rect.height / content.clientHeight || 1 : 1;
     return this.stage.getIntersection({
       x: (point.x - rect.left) / scaleX,
       y: (point.y - rect.top) / scaleY,
@@ -326,7 +367,8 @@ export class EditableTextController {
     if (!start) return;
 
     const fontSize = scale === 1 ? start.fontSize : this.fontSize(start.fontSize * scale);
-    const { width, height } = fontSize === start.fontSize ? start : measureTextBox(start.text, { ...start, fontSize });
+    const { width, height } =
+      fontSize === start.fontSize ? start : measureTextBox(start.text, { ...start, fontSize, minWidth: fontSize });
     const center = topLeftToCenter(start, start.rotation);
     const origin = computeCenterLockedPosition(start, { width, height }, start.rotation);
     const position = rotatePointAround(origin, center, rotation);

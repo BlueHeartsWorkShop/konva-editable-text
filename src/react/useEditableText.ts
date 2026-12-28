@@ -1,7 +1,9 @@
 import type Konva from 'konva';
-import { type RefObject, useLayoutEffect, useRef, useState } from 'react';
+import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { EditableTextController } from '../core/editable-text-controller';
 import type { EditableTextOptions, EditableTextSnapshot } from '../types';
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 function readState(controller: EditableTextController) {
   return {
@@ -31,7 +33,7 @@ export function useEditableText(
   const latest = useRef(options);
   const [state, setState] = useState<ReturnType<typeof readState> | null>(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     latest.current = options;
     const stage = stageRef.current;
     const layer = layerRef.current;
@@ -64,7 +66,7 @@ export function useEditableText(
     setState(readState(controller));
   });
 
-  useLayoutEffect(
+  useIsomorphicLayoutEffect(
     () => () => {
       binding.current?.dispose();
       binding.current = null;

@@ -1,10 +1,25 @@
 # 변경 이력
 
-[English](./CHANGELOG.md)
+[English](https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/CHANGELOG.md)
 
 `konva-editable-text`의 주요 변경 사항을 기록합니다. 형식은 [Keep a Changelog 1.1.0](https://keepachangelog.com/ko/1.1.0/)을 따르며 버전은 [유의적 버전](https://semver.org/lang/ko/)으로 관리합니다.
 
 ## [Unreleased]
+
+## [0.1.5] - 2026-12-28
+
+### 수정
+
+- 외부에서 `stage.destroy()`, `layer.destroy()`, `textNode.destroy()`가 호출될 때 인라인 `<textarea>`, 전역 리스너, 좀비 `onEditEnd` 콜백이 남지 않도록 `Object.hasOwn` 기반 `destroy` 래핑·원복과 `stop(false, false)`를 적용.
+- `destroy()` 이후 공개 API(`loadSnapshot`, `fromJSON`, `undo`, `redo`, `deselect`, `subscribe`, `finishInteraction` 완료 클로저) 가드 및 `startEditing()` 재진입 방어 추가.
+- 비유한/음수 스케일, `stage.getContent()` null, `clientWidth`/`clientHeight`가 `0`일 때의 나눗셈, 빈 문자열 리사이즈 시 `minWidth: fontSize`, `measureTextBox()` 비유한/음수 옵션 방어 추가.
+- React 18+ SSR 호환을 위해 `useEditableText`와 `EditableTextCanvas`에 `useIsomorphicLayoutEffect` 적용.
+- 인라인 textarea에 `whiteSpace: 'pre'` 명시 및 `ImeGuard.isComposing()`에 `event.key === 'Process'` 보조 체크 추가.
+- `CHANGELOG.md`와 `CHANGELOG.ko.md` 언어 전환 링크를 절대 GitHub URL로 교체.
+
+### 테스트
+
+- 외부 destroy, post-destroy 가드, `startEditing()` 재진입, 비유한/음수 스케일, 빈 문자열 `minWidth`, `measureTextBox()` 경계값, 오버레이 키보드/포인터/IME, 경계 보정 Tween, 두 포인터 제스처 commit/cancel 회귀·커버리지 테스트 추가(단위 테스트 44/44, 전체 구문/라인 커버리지 97.89%).
 
 ## [0.1.4] - 2026-12-28
 
@@ -53,7 +68,8 @@
 - `useEditableText`와 `EditableTextCanvas`를 통한 React 연동 및 두 진입점의 ESM, CommonJS, TypeScript 선언 파일(`import`와 `require`의 타입 조건 분리).
 - 두 언어 SVG 다이어그램, 비교·성능 문서, Biome 검사, 패키지·릴리스 검증, CI·Pages·태그 릴리스 워크플로.
 
-[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/BlueHeartsWorkShop/konva-editable-text/compare/v0.1.1...v0.1.2

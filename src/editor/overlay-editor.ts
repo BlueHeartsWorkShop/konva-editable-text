@@ -54,7 +54,8 @@ export class InlineOverlayEditor {
     if (this.session || !stage) return;
 
     const container = stage.container();
-    const document = container.ownerDocument;
+    const document = container?.ownerDocument;
+    if (!container || !document?.body) return;
     const view = document.defaultView;
     const textarea = document.createElement('textarea');
     const original = {
@@ -75,6 +76,7 @@ export class InlineOverlayEditor {
       borderRadius: '0',
       boxSizing: 'border-box',
       transformOrigin: 'top left',
+      whiteSpace: 'pre',
       resize: 'none',
       overflow: 'hidden',
       background: 'transparent',
@@ -116,6 +118,16 @@ export class InlineOverlayEditor {
       layoutNodes.push(current);
       current.on(layoutEvents, update);
     }
+    const onDestroy = () => this.stop(false, false);
+    node.on('destroy.inlineOverlay', onDestroy);
+    // Konva does not emit a 'destroy' event when stage/layer/node.destroy() is called.
+    const hadOwnDestroy = Object.hasOwn(node, 'destroy');
+    const previousDestroy = node.destroy;
+    const wrappedDestroy: typeof node.destroy = () => {
+      this.stop(false, false);
+      return previousDestroy.call(node);
+    };
+    node.destroy = wrappedDestroy;
     const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update);
     observer?.observe(container);
     const content = stage.getContent();
@@ -134,6 +146,14 @@ export class InlineOverlayEditor {
         document.removeEventListener('pointerdown', outside, true);
         view?.removeEventListener('resize', update);
         view?.removeEventListener('scroll', update, true);
+        node.off('destroy.inlineOverlay', onDestroy);
+        if (node.destroy === wrappedDestroy) {
+          if (hadOwnDestroy) {
+            node.destroy = previousDestroy;
+          } else {
+            delete (node as { destroy?: unknown }).destroy;
+          }
+        }
         for (const current of layoutNodes) current.off(layoutEvents, update);
         observer?.disconnect();
         stopViewportSync?.();
@@ -151,7 +171,7 @@ export class InlineOverlayEditor {
     }
   }
 
-  stop(commit = true): void {
+  stop(commit = true, notify = true): void {
     const session = this.session;
     if (!session) return;
 
@@ -164,11 +184,11 @@ export class InlineOverlayEditor {
     } else {
       this.node.setAttrs(original);
     }
-    this.onEnd(commit);
+    if (notify) this.onEnd(commit);
   }
 
   destroy(): void {
-    this.stop(false);
+    this.stop(false, false);
   }
 
   private resizeToText(text: string, notify = true): void {
@@ -191,6 +211,10 @@ export class InlineOverlayEditor {
 
   private syncLayout(textarea: HTMLTextAreaElement): void {
     const { node } = this;
+    if (!node.getStage()) {
+      this.stop(false);
+      return;
+    }
     const { box, transform } = getOverlayLayout(node);
     const fontStyle = node.fontStyle().split(/\s+/);
     Object.assign(textarea.style, {
