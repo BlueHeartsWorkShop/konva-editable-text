@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -26,7 +27,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
-      - run: node scripts/check-release.mjs --release --notes /tmp/release-notes.md
+      - name: Check release metadata
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            node scripts/check-release.mjs --release --notes /tmp/release-notes.md
+          else
+            node scripts/check-release.mjs
+          fi
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test:coverage
@@ -34,7 +41,25 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - run: npm install -g npm@latest
-      - run: pnpm -r --filter "./packages/*" publish --provenance --access public --no-git-checks
-      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file /tmp/release-notes.md
+      - name: Publish unpublished workspace packages
+        run: |
+          for dir in packages/core packages/canvas packages/konva; do
+            name="$(node -p "require('./${dir}/package.json').name")"
+            version="$(node -p "require('./${dir}/package.json').version")"
+            if npm view "${name}@${version}" version >/dev/null 2>&1; then
+              echo "Skipping ${name}@${version} (already published)"
+              continue
+            fi
+            echo "Publishing ${name}@${version}"
+            pnpm --filter "${name}" publish --provenance --access public --no-git-checks
+          done
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release ${GITHUB_REF_NAME} already exists; skipping."
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file /tmp/release-notes.md
+          fi
