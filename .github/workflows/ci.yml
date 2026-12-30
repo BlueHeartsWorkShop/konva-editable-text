@@ -24,9 +24,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm check:release
+      - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm test:coverage
-      - run: pnpm build
       - run: pnpm check:packages
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
