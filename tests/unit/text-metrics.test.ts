@@ -10,7 +10,7 @@ describe('measureTextBox', () => {
     const measureText = vi.fn((text: string) => ({ width: text === '한글' ? 39.5 : 10 }));
     const context = { font: '', measureText } as unknown as CanvasRenderingContext2D;
     const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context);
-    const { measureTextBox } = await import('../../src/editor/text-metrics');
+    const { measureTextBox } = await import('../../packages/core/src/editor/text-metrics');
     const style = { fontSize: 20, fontFamily: 'Arial', fontStyle: 'bold', lineHeight: 1.5, padding: 3 };
 
     expect(measureTextBox('a\n한글\n', style)).toEqual({ width: 46, height: 96, lineCount: 3 });
@@ -22,7 +22,7 @@ describe('measureTextBox', () => {
 
   it('falls back for unavailable canvas contexts and reserves space for empty lines', async () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
-    const { measureTextBox } = await import('../../src/editor/text-metrics');
+    const { measureTextBox } = await import('../../packages/core/src/editor/text-metrics');
     const style = { fontSize: 20, fontFamily: 'Arial' };
 
     expect(measureTextBox('', style)).toEqual({ width: 1, height: 20, lineCount: 1 });

@@ -1,14 +1,23 @@
+import {
+  clamp,
+  computeCenterLockedPosition,
+  computeClampedPosition,
+  deserializeEditableText,
+  type EditableTextOptions,
+  type EditableTextSnapshot,
+  type GestureTransform,
+  measureTextBox,
+  type Point,
+  PointerEngine,
+  type Rect,
+  rotatePointAround,
+  SnapshotHistory,
+  serializeEditableText,
+  topLeftToCenter,
+} from '@blueheartsworkshop/editable-text-core';
 import type Konva from 'konva';
 import KonvaRuntime from 'konva/lib/index.js';
 import { InlineOverlayEditor } from '../editor/overlay-editor';
-import { measureTextBox } from '../editor/text-metrics';
-import { computeClampedPosition } from '../geometry/bounds';
-import { clamp } from '../geometry/math';
-import { computeCenterLockedPosition, rotatePointAround, topLeftToCenter } from '../geometry/transform';
-import { PointerEngine } from '../gestures/pointer-engine';
-import { SnapshotHistory } from '../state/history';
-import { deserializeEditableText, serializeEditableText } from '../state/serializer';
-import type { EditableTextOptions, EditableTextSnapshot, GestureTransform, Point, Rect } from '../types';
 
 const corners = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
 const tolerance = 1e-6;

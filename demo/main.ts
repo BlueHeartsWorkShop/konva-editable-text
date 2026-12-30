@@ -5,7 +5,7 @@ import {
   EditableTextController,
   normalizeAngle,
   topLeftToCenter,
-} from '../src/index';
+} from '../packages/konva/src/index';
 
 declare global {
   interface Window {

@@ -1,0 +1,106 @@
+{
+  "name": "konva-editable-text",
+  "version": "0.2.0",
+  "description": "Editable Konva text with center-locked inline textarea editing, Korean/CJK IME guard, multi-touch pinch/rotate gestures, bounds clamping, undo/redo, and React support.",
+  "keywords": [
+    "konva",
+    "konvajs",
+    "react-konva",
+    "canvas",
+    "html5-canvas",
+    "canvas-text",
+    "editable-text",
+    "inline-editor",
+    "text-editor",
+    "text-editing",
+    "textarea",
+    "transformer",
+    "rotation",
+    "ime",
+    "cjk",
+    "korean",
+    "pointer-events",
+    "multi-touch",
+    "pinch-zoom",
+    "touch-gestures",
+    "undo-redo",
+    "react",
+    "typescript",
+    "whiteboard",
+    "design-tool"
+  ],
+  "homepage": "https://blueheartsworkshop.github.io/konva-editable-text/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlueHeartsWorkShop/konva-editable-text.git",
+    "directory": "packages/konva"
+  },
+  "bugs": {
+    "url": "https://github.com/BlueHeartsWorkShop/konva-editable-text/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react/index.d.ts",
+        "default": "./dist/react/index.mjs"
+      },
+      "require": {
+        "types": "./dist/react/index.d.cts",
+        "default": "./dist/react/index.cjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "typesVersions": {
+    "*": {
+      "react": [
+        "./dist/react/index.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "README.ko.md",
+    "README.md",
+    "CHANGELOG.md",
+    "CHANGELOG.ko.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@blueheartsworkshop/editable-text-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "konva": ">=9.0.0",
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

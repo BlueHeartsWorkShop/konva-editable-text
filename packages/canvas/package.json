@@ -1,0 +1,93 @@
+{
+  "name": "@blueheartsworkshop/canvas-editable-text",
+  "version": "0.2.0",
+  "description": "Pure HTML5 Canvas 2D editable text renderer, hit-tester, and controller with center-locked inline textarea, Korean/CJK IME guard, multi-touch pinch/rotate gestures, and React bindings.",
+  "keywords": [
+    "canvas",
+    "canvas-2d",
+    "html5-canvas",
+    "editable-text",
+    "inline-editor",
+    "text-editor",
+    "ime",
+    "cjk",
+    "korean",
+    "multi-touch",
+    "pinch-zoom",
+    "undo-redo",
+    "react",
+    "typescript",
+    "zero-konva"
+  ],
+  "homepage": "https://blueheartsworkshop.github.io/konva-editable-text/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlueHeartsWorkShop/konva-editable-text.git",
+    "directory": "packages/canvas"
+  },
+  "bugs": {
+    "url": "https://github.com/BlueHeartsWorkShop/konva-editable-text/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react/index.d.ts",
+        "default": "./dist/react/index.mjs"
+      },
+      "require": {
+        "types": "./dist/react/index.d.cts",
+        "default": "./dist/react/index.cjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "typesVersions": {
+    "*": {
+      "react": [
+        "./dist/react/index.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@blueheartsworkshop/editable-text-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

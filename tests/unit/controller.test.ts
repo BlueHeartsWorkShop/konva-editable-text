@@ -8,7 +8,7 @@ import {
   EditableTextController,
   measureTextBox,
   topLeftToCenter,
-} from '../../src';
+} from '../../packages/konva/src';
 
 let container: HTMLDivElement;
 let stage: KonvaTypes.Stage;

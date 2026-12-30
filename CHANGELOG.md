@@ -6,6 +6,15 @@ This document records notable changes to `konva-editable-text`. It follows [Keep
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
+### Added
+
+- Split repository into a pnpm monorepo with three packages:
+  - `@blueheartsworkshop/editable-text-core` — zero-dependency headless core (`ImeGuard`, `HeadlessInlineOverlayEditor`, `computeOverlayLayoutFromMatrix`, `decomposeAffine2D`, `PointerEngine`, geometry, bounds clamping, history, serialization).
+  - `@blueheartsworkshop/canvas-editable-text` — pure HTML5 Canvas 2D editable text renderer, hit-tester, `CanvasEditableTextController`, and React bindings (`./react`) with zero Konva dependency.
+  - `konva-editable-text` — backwards-compatible Konva adapter built on `@blueheartsworkshop/editable-text-core`.
+
 ## [0.1.5] - 2026-12-28
 
 ### Fixed

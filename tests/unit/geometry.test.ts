@@ -15,7 +15,7 @@ import {
   rotatePointAround,
   shortestAngleDelta,
   topLeftToCenter,
-} from '../../src/index';
+} from '../../packages/konva/src/index';
 
 describe('geometry math', () => {
   it('converts between degrees and radians', () => {

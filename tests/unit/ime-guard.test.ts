@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { ImeGuard } from '../../src/index';
+import { ImeGuard } from '../../packages/konva/src/index';
 
 function at<T extends Event>(event: T, timeStamp: number): T {
   Object.defineProperty(event, 'timeStamp', { value: timeStamp });

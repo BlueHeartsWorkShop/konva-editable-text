@@ -1,7 +1,7 @@
+import type { EditableTextOptions, EditableTextSnapshot } from '@blueheartsworkshop/editable-text-core';
 import type Konva from 'konva';
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { EditableTextController } from '../core/editable-text-controller';
-import type { EditableTextOptions, EditableTextSnapshot } from '../types';
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 

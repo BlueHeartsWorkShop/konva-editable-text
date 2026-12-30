@@ -1,14 +1,14 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "jsx": "react-jsx",
-    "declaration": true,
-    "skipLibCheck": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+    "noEmit": true,
+    "paths": {
+      "@blueheartsworkshop/editable-text-core": ["./packages/core/src/index.ts"],
+      "@blueheartsworkshop/canvas-editable-text": ["./packages/canvas/src/index.ts"],
+      "@blueheartsworkshop/canvas-editable-text/react": ["./packages/canvas/src/react/index.ts"],
+      "konva-editable-text": ["./packages/konva/src/index.ts"],
+      "konva-editable-text/react": ["./packages/konva/src/react/index.ts"]
+    }
   },
-  "include": ["src", "tests", "demo"]
+  "include": ["packages/*/src", "tests", "demo"]
 }

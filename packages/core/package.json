@@ -1,0 +1,66 @@
+{
+  "name": "@blueheartsworkshop/editable-text-core",
+  "version": "0.2.0",
+  "description": "Zero-dependency headless editable text core with IME guard, center-locked inline textarea overlay, multi-touch pinch/rotate gesture math, bounds clamping, and snapshot history.",
+  "keywords": [
+    "canvas",
+    "html5-canvas",
+    "editable-text",
+    "inline-editor",
+    "text-editor",
+    "textarea",
+    "ime",
+    "cjk",
+    "korean",
+    "pointer-events",
+    "multi-touch",
+    "pinch-zoom",
+    "undo-redo",
+    "headless",
+    "typescript",
+    "zero-dependencies"
+  ],
+  "homepage": "https://blueheartsworkshop.github.io/konva-editable-text/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlueHeartsWorkShop/konva-editable-text.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/BlueHeartsWorkShop/konva-editable-text/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "files": [
+    "dist",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

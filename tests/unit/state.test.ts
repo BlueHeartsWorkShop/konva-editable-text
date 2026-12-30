@@ -4,7 +4,7 @@ import {
   deserializeEditableText,
   SnapshotHistory,
   serializeEditableText,
-} from '../../src/index';
+} from '../../packages/konva/src/index';
 
 describe('snapshot serialization', () => {
   it('round-trips supported fields and strips extras', () => {

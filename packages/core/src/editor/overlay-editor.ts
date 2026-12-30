@@ -1,44 +1,47 @@
-import type Konva from 'konva';
 import { computeCenterLockedPosition } from '../geometry/transform';
 import type { OverlayOptions } from '../types';
 import { ImeGuard } from './ime-guard';
 import { measureTextBox } from './text-metrics';
-import { attachVisualViewportSync, getOverlayLayout } from './viewport-sync';
+import { attachVisualViewportSync, type OverlayLayout } from './viewport-sync';
+
+export interface EditableTextStyle {
+  text: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  fontSize: number;
+  fontFamily: string;
+  fontStyle: string;
+  fill: string;
+  align: 'left' | 'center' | 'right';
+  lineHeight: number;
+  padding: number;
+  rotation: number;
+  visible: boolean;
+}
+
+export interface EditableTextTarget {
+  getContainer(): HTMLElement | null;
+  getContentElement?(): HTMLElement | null;
+  getState(): EditableTextStyle;
+  applyState(patch: Partial<EditableTextStyle>): void;
+  getOverlayLayout(): OverlayLayout;
+  subscribeLayout?(onUpdate: () => void): () => void;
+  subscribeDestroy?(onDestroy: () => void): () => void;
+}
 
 interface EditSession {
   textarea: HTMLTextAreaElement;
-  original: { text: string; x: number; y: number; width: number; height: number; visible: boolean };
+  original: Pick<EditableTextStyle, 'text' | 'x' | 'y' | 'width' | 'height' | 'visible'>;
   cleanup: () => void;
 }
 
-const layoutEvents = [
-  'xChange',
-  'yChange',
-  'scaleXChange',
-  'scaleYChange',
-  'rotationChange',
-  'widthChange',
-  'heightChange',
-  'offsetXChange',
-  'offsetYChange',
-  'skewXChange',
-  'skewYChange',
-  'fontSizeChange',
-  'fontFamilyChange',
-  'fontStyleChange',
-  'fillChange',
-  'alignChange',
-  'lineHeightChange',
-  'paddingChange',
-]
-  .map((event) => `${event}.inlineOverlay`)
-  .join(' ');
-
-export class InlineOverlayEditor {
+export class HeadlessInlineOverlayEditor {
   private session: EditSession | undefined;
 
   constructor(
-    private readonly node: Konva.Text,
+    private readonly target: EditableTextTarget,
     private readonly options: OverlayOptions = {},
     private readonly onChange: () => void = () => {},
     private readonly onEnd: (committed: boolean) => void = () => {},
@@ -49,21 +52,23 @@ export class InlineOverlayEditor {
   }
 
   start(): void {
-    const { node } = this;
-    const stage = node.getStage();
-    if (this.session || !stage) return;
-
-    const container = stage.container();
+    if (this.session) return;
+    const container = this.target.getContainer();
     const document = container?.ownerDocument;
     if (!container || !document?.body) return;
+
     const view = document.defaultView;
-    const textarea = document.createElement('textarea');
+    const state = this.target.getState();
     const original = {
-      text: node.text(),
-      ...node.position(),
-      ...node.size(),
-      visible: node.visible(),
+      text: state.text,
+      x: state.x,
+      y: state.y,
+      width: state.width,
+      height: state.height,
+      visible: state.visible,
     };
+
+    const textarea = document.createElement('textarea');
     textarea.value = original.text;
     textarea.className = this.options.className ?? '';
     textarea.placeholder = this.options.placeholder ?? '';
@@ -113,25 +118,12 @@ export class InlineOverlayEditor {
     view?.addEventListener('resize', update);
     view?.addEventListener('scroll', update, true);
 
-    const layoutNodes: Konva.Node[] = [];
-    for (let current: Konva.Node | null = node; current; current = current.getParent()) {
-      layoutNodes.push(current);
-      current.on(layoutEvents, update);
-    }
-    const onDestroy = () => this.stop(false, false);
-    node.on('destroy.inlineOverlay', onDestroy);
-    // Konva does not emit a 'destroy' event when stage/layer/node.destroy() is called.
-    const hadOwnDestroy = Object.hasOwn(node, 'destroy');
-    const previousDestroy = node.destroy;
-    const wrappedDestroy: typeof node.destroy = () => {
-      this.stop(false, false);
-      return previousDestroy.call(node);
-    };
-    node.destroy = wrappedDestroy;
+    const unsubscribeLayout = this.target.subscribeLayout?.(update);
+    const unsubscribeDestroy = this.target.subscribeDestroy?.(() => this.stop(false, false));
     const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update);
     observer?.observe(container);
-    const content = stage.getContent();
-    if (content) observer?.observe(content);
+    const content = this.target.getContentElement?.();
+    if (content && content !== container) observer?.observe(content);
 
     let stopViewportSync: (() => void) | undefined;
     this.session = {
@@ -146,22 +138,15 @@ export class InlineOverlayEditor {
         document.removeEventListener('pointerdown', outside, true);
         view?.removeEventListener('resize', update);
         view?.removeEventListener('scroll', update, true);
-        node.off('destroy.inlineOverlay', onDestroy);
-        if (node.destroy === wrappedDestroy) {
-          if (hadOwnDestroy) {
-            node.destroy = previousDestroy;
-          } else {
-            delete (node as { destroy?: unknown }).destroy;
-          }
-        }
-        for (const current of layoutNodes) current.off(layoutEvents, update);
+        unsubscribeLayout?.();
+        unsubscribeDestroy?.();
         observer?.disconnect();
         stopViewportSync?.();
         textarea.remove();
       },
     };
 
-    node.hide();
+    this.target.applyState({ visible: false });
     document.body.appendChild(textarea);
     update();
     textarea.focus({ preventScroll: true });
@@ -178,11 +163,12 @@ export class InlineOverlayEditor {
     this.session = undefined;
     session.cleanup();
     const { original, textarea } = session;
+    const current = this.target.getState();
     if (commit) {
-      if (textarea.value !== this.node.text()) this.resizeToText(textarea.value, false);
-      this.node.visible(original.visible);
+      if (textarea.value !== current.text) this.resizeToText(textarea.value, false);
+      this.target.applyState({ visible: original.visible });
     } else {
-      this.node.setAttrs(original);
+      this.target.applyState(original);
     }
     if (notify) this.onEnd(commit);
   }
@@ -192,48 +178,52 @@ export class InlineOverlayEditor {
   }
 
   private resizeToText(text: string, notify = true): void {
-    const { node } = this;
+    const state = this.target.getState();
     const { width, height } = measureTextBox(text, {
-      fontSize: node.fontSize(),
-      fontFamily: node.fontFamily(),
-      fontStyle: node.fontStyle(),
-      lineHeight: node.lineHeight(),
-      padding: node.padding(),
-      minWidth: node.fontSize(),
+      fontSize: state.fontSize,
+      fontFamily: state.fontFamily,
+      fontStyle: state.fontStyle,
+      lineHeight: state.lineHeight,
+      padding: state.padding,
+      minWidth: state.fontSize,
     });
     const centerPosition =
       this.options.keepCenterOnResize !== false
-        ? computeCenterLockedPosition({ ...node.position(), ...node.size() }, { width, height }, node.rotation())
-        : node.position();
-    node.setAttrs({ text, width, height, ...centerPosition });
+        ? computeCenterLockedPosition(
+            { x: state.x, y: state.y, width: state.width, height: state.height },
+            { width, height },
+            state.rotation,
+          )
+        : { x: state.x, y: state.y };
+    this.target.applyState({ text, width, height, ...centerPosition });
     if (notify) this.onChange();
   }
 
   private syncLayout(textarea: HTMLTextAreaElement): void {
-    const { node } = this;
-    if (!node.getStage()) {
+    if (!this.target.getContainer()) {
       this.stop(false);
       return;
     }
-    const { box, transform } = getOverlayLayout(node);
-    const fontStyle = node.fontStyle().split(/\s+/);
+    const state = this.target.getState();
+    const { box, transform } = this.target.getOverlayLayout();
+    const fontStyle = state.fontStyle.split(/\s+/);
     Object.assign(textarea.style, {
       left: `${box.left}px`,
       top: `${box.top}px`,
       width: `${box.width}px`,
       height: `${box.height}px`,
       transform,
-      fontFamily: node.fontFamily(),
-      fontSize: `${node.fontSize()}px`,
+      fontFamily: state.fontFamily,
+      fontSize: `${state.fontSize}px`,
       fontStyle: fontStyle.find((value) => value === 'italic' || value === 'oblique') ?? 'normal',
       fontWeight:
         fontStyle.find(
           (value) => value === 'bold' || value === 'bolder' || value === 'lighter' || /^\d+$/.test(value),
         ) ?? 'normal',
-      color: String(node.fill()),
-      textAlign: node.align(),
-      lineHeight: String(node.lineHeight()),
-      padding: `${node.padding()}px`,
+      color: String(state.fill),
+      textAlign: state.align,
+      lineHeight: String(state.lineHeight),
+      padding: `${state.padding}px`,
     });
   }
 }

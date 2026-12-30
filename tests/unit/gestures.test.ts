@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { GestureOptions, GestureTransform } from '../../src/index';
-import { getPointerPairMetrics, PointerEngine } from '../../src/index';
+import type { GestureOptions, GestureTransform } from '../../packages/konva/src/index';
+import { getPointerPairMetrics, PointerEngine } from '../../packages/konva/src/index';
 
 describe('getPointerPairMetrics', () => {
   it('measures midpoint, distance and angle', () => {

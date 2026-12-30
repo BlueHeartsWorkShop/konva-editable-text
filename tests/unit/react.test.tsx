@@ -3,9 +3,9 @@ import KonvaRuntime from 'konva/lib/index.js';
 import { act, useRef } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DEFAULT_TEXT_SNAPSHOT } from '../../src/index';
-import { EditableTextCanvas, useEditableText } from '../../src/react/index';
-import type { EditableTextOptions, EditableTextSnapshot } from '../../src/types';
+import type { EditableTextOptions, EditableTextSnapshot } from '../../packages/core/src/types';
+import { DEFAULT_TEXT_SNAPSHOT } from '../../packages/konva/src/index';
+import { EditableTextCanvas, useEditableText } from '../../packages/konva/src/react/index';
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean;

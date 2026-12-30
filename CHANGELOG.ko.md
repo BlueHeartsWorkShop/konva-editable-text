@@ -6,6 +6,15 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
+### 추가
+
+- 저장소를 3개 패키지로 구성된 pnpm 모노레포로 분리:
+  - `@blueheartsworkshop/editable-text-core` — 의존성 0개 헤드리스 코어 (`ImeGuard`, `HeadlessInlineOverlayEditor`, `computeOverlayLayoutFromMatrix`, `decomposeAffine2D`, `PointerEngine`, 기하 변환, 경계 클램핑, 히스토리, 직렬화).
+  - `@blueheartsworkshop/canvas-editable-text` — Konva 의존성 없는 순수 HTML5 Canvas 2D 렌더러, 히트테스터, `CanvasEditableTextController`, React 바인딩 (`./react`).
+  - `konva-editable-text` — `@blueheartsworkshop/editable-text-core` 기반 하위 호환 Konva 어댑터.
+
 ## [0.1.5] - 2026-12-28
 
 ### 수정

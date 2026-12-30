@@ -34,7 +34,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - run: npm install -g npm@latest
-      - run: npm publish --provenance --access public
+      - run: pnpm -r --filter "./packages/*" publish --provenance --access public --no-git-checks
       - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file /tmp/release-notes.md
         env:
           GH_TOKEN: ${{ github.token }}

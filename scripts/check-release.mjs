@@ -1,4 +1,4 @@
-// Check version, bilingual changelogs, and repository Markdown links before a release.
+// Check version consistency across workspace packages, bilingual changelogs, and Markdown links before a release.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -12,8 +12,20 @@ const errors = [];
 
 const semver =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
-const { version } = JSON.parse(read('package.json'));
-if (!semver.test(version)) errors.push(`package.json: "${version}" is not a valid semantic version`);
+
+const packageDirs = ['packages/core', 'packages/canvas', 'packages/konva'];
+const versions = packageDirs.map((dir) => {
+  const pkg = JSON.parse(read(`${dir}/package.json`));
+  if (!semver.test(pkg.version)) errors.push(`${dir}/package.json: "${pkg.version}" is not a valid semantic version`);
+  return { dir, name: pkg.name, version: pkg.version };
+});
+
+const version = versions[0].version;
+for (const entry of versions.slice(1)) {
+  if (entry.version !== version) {
+    errors.push(`${entry.dir}/package.json: version ${entry.version} does not match ${version}`);
+  }
+}
 
 /** Return the date and body of the `## [version] - date` section, or undefined. */
 function section(changelog) {
@@ -56,8 +68,7 @@ if (values.release) {
   const tag = `v${version}`;
   const { GITHUB_REF_TYPE: refType, GITHUB_REF_NAME: refName } = process.env;
   if (refType === 'tag') {
-    // The release workflow is triggered by the tag itself, so it must exist and match.
-    if (refName !== tag) errors.push(`Tag ${refName} does not match package.json version ${version}`);
+    if (refName !== tag) errors.push(`Tag ${refName} does not match workspace version ${version}`);
   } else if (execFileSync('git', ['tag', '--list', tag], { cwd: root, encoding: 'utf8' }).trim()) {
     errors.push(`Git tag ${tag} already exists`);
   }
@@ -69,9 +80,9 @@ const markdownFiles = ['.', 'docs'].flatMap((directory) =>
     .map((name) => join(directory, name)),
 );
 const linkPatterns = [
-  /\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g, // inline links and images, including nested badges
-  /^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)>?/gm, // reference definitions
-  /\s(?:src|href|srcset)="([^"]+)"/g, // embedded HTML
+  /\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g,
+  /^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)>?/gm,
+  /\s(?:src|href|srcset)="([^"]+)"/g,
 ];
 const repositoryLinkPrefixes = [
   'https://github.com/BlueHeartsWorkShop/konva-editable-text/blob/main/',
@@ -105,4 +116,6 @@ if (errors.length > 0) {
   for (const error of errors) console.error(error);
   process.exit(1);
 }
-console.log(`Release check passed (v${version}, ${markdownFiles.length} Markdown files, ${links} repository links)`);
+console.log(
+  `Release check passed (v${version}, ${versions.length} packages, ${markdownFiles.length} Markdown files, ${links} repository links)`,
+);
